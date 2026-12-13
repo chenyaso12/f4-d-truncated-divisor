@@ -1,0 +1,1069 @@
+% F4-D. Frozen revision candidate, 13 December 2026. Based on F4-C.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lii}{\mathsf l}
+\newcommand{\rii}{\mathsf r}
+\newcommand{\none}{\mathsf o}
+\newcommand{\Lone}[1]{\left\|#1\right\|_1}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\title{Small prime factors on the two sides of a truncated divisor of a squarefree shifted prime}
+\author{Pengcheng Chen \and Meihong Ai}
+\date{\small Revised draft F4-D, 13 December 2026\\[3pt]Pending author approval and independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count factorizations \(p+2=qm\) with \(x<p\le 2x\) prime,
+\(p+2\) squarefree and \(q\le Y=x^\theta\), for fixed \(0<\theta<1\).
+Each factorization has weight \(\log p\).
+For every odd prime up to \(z=\exp(c(\log x)^\beta)\), with \(c>0\)
+and \(0<\beta<1\) fixed, we record which factor it divides, if either.
+We give the joint measure with an error \(O_N(x(\log x)^{-N})\)
+in the sum of absolute values for every fixed \(N>0\).
+The correction to the leading product measure is linear in the logarithm
+of the small-prime part of \(q\). It cancels on subtracting two cutoffs
+in a compact range of exponents.
+The total variation distance of the normalized law from the reference
+product is asymptotic to \(e^{-\gamma}\log z/(2\log Y)\).
+For the product of the actual one-prime marginals we identify the
+constant at order \((\log z/\log Y)^2\), the best possible order
+among product laws. Both comparisons reduce to the indicators of
+divisibility of \(q\). As an application we evaluate a centered
+divisor sum with termwise absolute values on shifts avoiding a
+moving interval of primes. We also determine its signed sum restricted
+to the avoidance set and the leading term when the absolute value is
+taken after summing over that set.
+\end{abstract}
+
+\section{The law and its two product approximations}
+
+Write \(L=\log x\), \(Y=x^\theta\), \(b=\log z=cL^\beta\).
+Throughout, \(0<\theta,\beta<1\) and \(c>0\) are fixed.
+An error with subscript \(N\) is valid for each fixed \(N>0\), and
+all implied constants may depend on the fixed parameters.
+Write \(\mathcal R_z=\{r\le z:r\text{ is an odd prime}\}\).
+For positive integers \(q,m\) with \(p+2=qm\) squarefree,
+let \(s(q,m)\) denote the vector in
+\(\Omega_z=\{\none,\lii,\rii\}^{\mathcal R_z}\) recording whether \(r\)
+divides neither factor, the left factor \(q\), or the right factor \(m\).
+Each factorization has weight \(\log p\). Thus the measure of interest is
+\[
+ \mathcal M=\sum_{\substack{x<p\le2x\\p\ \mathrm{prime}}}
+ (\log p)\mu^2(p+2)
+ \sum_{\substack{qm=p+2\\q\le Y}}\delta_{s(q,m)} .
+\]
+Here terms with zero weight are omitted, and \(q=1\) is allowed.
+In particular the marginal weight of \(p\) contains the truncated divisor count.
+For a signed measure \(\xi\) we use \(\Lone{\xi}=\sum_s|\xi(s)|\).
+For probability measures \(\TV(P,Q)=\Lone{P-Q}/2\).
+
+Define for odd primes \(r\)
+\[
+ A_r=1-\frac1{r(r-1)},\qquad
+ g_r=\frac{1}{rA_r},\qquad h_r=\frac{g_r}{1+g_r}=\frac{r-1}{r^2-2}.
+\]
+In this paper the subscripts in \(A_2,D_2\) refer to the shift.
+Put
+\begin{align*}
+ A_2&=\prod_{r>2}A_r,\qquad D_2=\prod_{r>2}(1-2/r^2),\\
+ C_g&=\gamma+\log 2+\sum_{r>2}
+       \left(\frac1{r-1}-h_r\right)\log r,\qquad M=\log Y+C_g .
+\end{align*}
+All products and sums indexed by \(r\) run over primes.
+The constant \(\gamma\) is Euler's constant. The series converges absolutely.
+Let \(\Pi\) have independent coordinates with probabilities
+\[
+ (\Pi_r(\none),\Pi_r(\lii),\Pi_r(\rii))=(1-2h_r,h_r,h_r).
+\]
+Set \(I_r(s)=\ind_{\{s_r=\lii\}}\) and
+\(S(s)=\sum_{r\in\mathcal R_z}(I_r(s)-h_r)\log r\).
+
+\begin{theorem}\label{joint}
+For every \(N>0\),
+\begin{equation}\label{measure}
+ \Lone{\mathcal M-\frac{xD_2}{2}(M-S)\Pi}\ll_N xL^{-N}.
+\end{equation}
+In particular the total mass is \(xD_2 M/2+O_N(xL^{-N})\).
+Writing \(P=\mathcal M/\mathcal M(\Omega_z)\), we have
+\(\Lone{P-(1-S/M)\Pi}\ll_N L^{-N}\).
+The approximating measure in these formulas can be signed.
+\end{theorem}
+
+In particular \eqref{measure} holds against all tests bounded in
+absolute value by one, with an error uniform in the test.
+The distinction between the two factors is important for the
+arithmetic estimate. For example, if \(J_r=\ind_{\{s_r\ne\none\}}\)
+merely records divisibility of \(p+2\), the \(J_r\) are independent
+Bernoulli variables of means \(2h_r\) under \(\Pi\), and
+\[
+ \E_\Pi\big(S\mid(J_r)_r\big)
+   =\tfrac12\sum_{r\in\mathcal R_z}(J_r-2h_r)\log r.
+\]
+For comparisons with product laws we can retain just the left
+indicators \(I_r\), as shown in Section~\ref{sec:distances}.
+
+Let \(\mathcal N\) be a Poisson random measure on \((0,1]\) with
+intensity \(\dd u/u\). Both integrals
+\[
+ W=\int_0^1u\,\mathcal N(\dd u),\qquad V=\int_0^1u^2\,\mathcal N(\dd u)
+\]
+are finite almost surely by their finite expectations. Put
+\(\kappa=\frac14\E|(W-1)^2-V|\).
+
+\begin{theorem}\label{tvth}
+Let \(P_r\) denote the actual one-coordinate marginals of \(P\) and
+\(\epsilon=b/M\). Then
+\begin{align}
+ \TV(P,\Pi)&\sim \tfrac12e^{-\gamma}\epsilon,\label{first}\\
+ \TV\left(P,\bigotimes_{r\in\mathcal R_z}P_r\right)
+     &\sim \kappa\epsilon^2,\qquad
+     \frac{e^{-\gamma}}8\le\kappa\le\frac{1}{4\sqrt2}.\label{second}
+\end{align}
+\end{theorem}
+
+The upper bound in \eqref{second} gives an approximation of order
+\(\epsilon^2\). Corollary~\ref{best} gives a lower bound of the same
+order for every product law. We do not determine the optimal constant
+in that minimization problem.
+
+\paragraph{Background and method.}
+The divisor problem over shifted primes has strong mean estimates
+due to Bombieri, Friedlander and Iwaniec \cite{bfi,bfic}.
+Fiorilli \cite[Theorems 1.4 and 2.4]{fior} gives a convenient form of
+the progression estimate and an application to an averaged Titchmarsh
+problem. Vatwani and Wong \cite{vw} give a Bombieri--Vinogradov type
+estimate for a modified Titchmarsh problem with a truncated divisor
+function. We use the progression estimate of Fiorilli directly,
+not an additional distribution theorem for the truncated weight.
+The problem of having some divisor in an interval, studied by
+Koukoulopoulos \cite{kouk}, counts the shift once when the event holds.
+Here the sampling unit is the pair \((p,q)\).
+
+\paragraph{Comparison with related results.}
+Ford \cite[Theorem 1]{ford}, under his distribution hypothesis
+\(Z(\gamma_0)\) (with \(\gamma_0\) denoting a level parameter),
+compares the valuation vector of a uniformly sampled shifted prime
+with an independent model. For \(u=\log x/\log y\) his bound has
+order \(e^{-\alpha_0 u\log u}+(\log x)^{-A}\), where
+\(0<\alpha_0<\gamma_0\) and \(A>0\). This is sufficient for the
+unweighted avoidance calculation at the scale used here. It does
+not give the incidence-weighted, two-sided law simply by projection:
+projecting our sample onto the shift counts it with a truncated
+divisor multiplicity, and the divisor can contain primes above \(z\).
+Gorodetsky \cite[Theorem 2.3]{goro} works with general integer-valued
+sampling laws and compares valuations with independent local laws
+using divisibility discrepancies and sieve bounds. Such a framework
+can accommodate weighted laws when the required discrepancy estimates
+are supplied. The issue here is to evaluate those incidences with
+the left/right labels and the cutoff correction, rather than merely
+to obtain another leading-order Kubilius approximation.
+
+Bernal Ramirez, Torres-Flores and Jaramillo
+\cite[Theorem 2.1]{harm} give quantitative convergence of the
+normalised distinct prime factors of a harmonic random integer to a
+conditioned Dickman point process in a Wasserstein-type metric.
+This is different from an estimate on exact prime labels with a
+shifted-prime incidence weight. Pouly's preprint
+\cite[Lemma 23.2]{poulyh} compares the smooth and rough parts of a
+harmonic sample on a moving interval with a product, with error
+of order \(\log(2y)/\ell\) for logarithmic width \(\ell\).
+His other preprint \cite[Theorem 1.2 and Corollary 1.3]{pouly}
+compares an exact cofactor and a neighbouring marked list in total
+variation under a derivative divisor weight. Neither comparison
+states the signed cutoff correction for the two factors of the same
+squarefree shifted prime in our incidence sample. Hughes's preprint
+\cite[Theorem 5]{hughes} compares scalar multiplicative sums under
+prime and sifted-model weights, with divisor-bounded tests and a
+fixed logarithmic saving in the relevant relative scale; our
+truncated incidence sum and full label measure are different objects.
+
+Refined independent approximations also have a substantial history
+in logarithmic combinatorial structures; see Arratia and Tavar\'e
+\cite{at}. Barbour \cite{barbour} obtains a quadratic error bound
+for the Ewens sampling formula using independent Poisson variables
+with exact component means. Stark \cite[Corollary 2.7]{stark}
+derives second-order total variation asymptotics for logarithmic
+assemblies and exponentially tilted Poisson products under the
+stated regularity hypotheses (in particular his parameter is not
+one in that corollary). Thus neither a Dickman limit nor a quadratic
+improvement of an independent approximation is in itself a new
+principle. The specific contribution here is the arithmetic signed
+measure \eqref{measure}, including its cutoff constant and uniform
+error on exact two-sided labels, followed by the comparison with
+actual one-prime marginals. In the latter comparison the quadratic
+term retains the random sum of squares \(V\) jointly with \(W\),
+rather than only a deterministic second moment of the sum.
+The cited results supply related models and methods, but do not
+state this combination of conclusions.
+
+We first expand the two factors jointly so that the inner progression
+sum remains unweighted. Summing the resulting coefficients up to \(Y\)
+produces the term \(C_g-S\) in addition to \(\log Y\). Sections~2--4
+use classical progression estimates. Section~\ref{sec:distances}
+derives the probability consequences. Section~\ref{sec:application}
+treats divisor intervals and the avoidance problem. Section~\ref{sec:end}
+explains why the endpoint \(\theta=1\) is excluded.
+
+\section{A progression estimate with a variable cutoff}
+
+We use the following consequence of Bombieri--Friedlander--Iwaniec,
+in the form of \cite[Theorem 1.4, (1.3)]{fior}.
+Let
+\[
+ E(t)=\psi(2x;t,-2)-\psi(x;t,-2)-\frac{x}{\varphi(t)}
+ \qquad(t\ \text{odd}),
+\]
+where \(\psi\) uses the von Mangoldt weight.
+Fix \(0<\eta<\min(1/20,\theta/2,(1-\theta)/2)\), and put \(R=x^\eta\).
+Uniformly for \(1\le U\le Y\), for any \(B>0\),
+\begin{equation}\label{bfi}
+ \sum_{\substack{l\le R\\ l\ {\rm odd}}}
+ \left|\sum_{\substack{v\le U\\v\ {\rm odd}}} E(lv)\right|
+ \ll_B xL^{-B}.
+\end{equation}
+Apply the theorem at \(2x\) and \(x\) with fixed residue \(-2\).
+Its fixed subtraction term cancels in the difference. The two
+variables \(l,v\) must each be coprime to \(2\), but may have
+common prime factors. The outer range is less than \(x^\lambda\)
+for some fixed \(\lambda<1/10\). Since
+\(RU\le RY\le x^{(1+\theta)/2}\), every required logarithmic
+margin holds for sufficiently large \(x\). The absolute value in
+\eqref{bfi} encloses the entire inner sum.
+For \(\theta<1/2\), one can instead choose
+\(\eta<1/2-\theta\) and use the ordinary Bombieri--Vinogradov theorem
+with divisor weights as detailed below.
+
+\begin{lemma}\label{cut}
+For fixed \(k\ge0\) and \(N>0\),
+\[
+ \sum_{\substack{l\le R\\ l\ {\rm odd}}}\tau(l)^k
+ \sup_{Y/R\le U\le Y}\left|\sum_{\substack{v\le U\\v\ {\rm odd}}}E(lv)\right|
+ \ll_{k,N} xL^{-N},
+\]
+where \(\tau\) is the number of positive divisors.
+\end{lemma}
+\begin{proof}
+We may take \(k\) integral by rounding up.
+For \(t\le RY\), elementary counting gives
+\(|E(t)|\ll xL/t\), using \(t/\varphi(t)\ll L\).
+We use repeatedly
+\(\sum_{n\le 3x}\tau(n)^j/n\ll_j L^{2^j}\) for fixed nonnegative
+integers \(j\). This follows by the Euler product, whose local
+linear coefficient is \(2^j\), and Mertens' theorem.
+For a fixed \(U\), put \(F_l=|\sum_{v\le U,\ v\ {\rm odd}}E(lv)|\).
+Then \(F_l\ll xL^2/l\) and
+\[
+ \left(\sum_l\tau(l)^k F_l\right)^2
+ \le \sum_l F_l\sum_l\tau(l)^{2k}F_l
+ \ll_{B,k}x^2 L^{-B+2+2^{2k}},
+\]
+over odd \(l\le R\). Use a geometric grid of ratio \(1+L^{-C}\)
+on \([Y/R,Y]\), adjoining the upper endpoint. There are \(O(L^{C+1})\)
+points. Between adjacent points the extra absolute error for each \(l\)
+is \(\ll (xL/l)(L^{-C}+R/Y)\), by the bound on \(E\).
+For each \(l\) the supremum is bounded by the sum of the grid
+values and a single interpolation error. The latter errors, after
+weighting and summing over \(l\), contribute
+\(\ll_k xL^{1+2^k}(L^{-C}+R/Y)\).
+Choose \(C>N+2^k+3\), then take \(B\) large enough for the grid.
+For the alternative proof below \(1/2\), the sum of the \(F_l\)
+is bounded by \(\sum_{t\le RY}\tau(t)|E(t)|\) over odd \(t\).
+Cauchy--Schwarz, the elementary bound on \(E\) and
+Bombieri--Vinogradov \cite{bv} give arbitrary logarithmic saving.
+\end{proof}
+
+\section{Keeping the two factors separate}
+
+For every odd prime \(r\) define a polynomial with coefficients in
+signed measures on its coordinate by
+\begin{equation}\label{poly}
+ B_r(u,v)=(\delta_{\none}+u\delta_{\lii}+v\delta_{\rii})(1-u)(1-v).
+\end{equation}
+For \(r>z\), replace all three point masses by the scalar \(1\).
+For odd \(d,e\), let \(B(d,e)\) be the tensor product over odd primes
+of the coefficients of \(u^{v_r(d)}v^{v_r(e)}\) in \(B_r\).
+Scalar factors act by multiplication. The norm of a tensor product
+is the product of its norms. For odd \(q,m\) we have
+\begin{equation}\label{localmob}
+ \sum_{d\mid q,\ e\mid m}B(d,e)=\mu^2(qm)\delta_{s(q,m)} .
+\end{equation}
+Indeed, dividing \eqref{poly} by \((1-u)(1-v)\) leaves the three
+allowed exponent pairs \((0,0),(1,0),(0,1)\). At other exponent
+pairs the right side of \eqref{localmob} means the zero measure.
+
+\begin{lemma}\label{transfer}
+One has
+\[
+ \Lone{\mathcal M-x\!\!
+   \sum_{\substack{d,e,v\ {\rm odd}\\dv\le Y}}
+          \frac{B(d,e)}{\varphi(dev)}}\ll_N xL^{-N}.
+\]
+\end{lemma}
+\begin{proof}
+In this proof write \(H(l)=\sum_{de=l}\Lone{B(d,e)}\) for odd \(l\).
+This is multiplicative by the product formula for the norms.
+Expansion of \eqref{poly} gives
+\[
+ \big(H(r),H(r^2),H(r^3)\big)=
+ \begin{cases}
+  (4,5,2), &2<r\le z,\\
+  (0,3,2), &r>z .
+ \end{cases}
+\]
+For example, the coefficient of \(uv\) is
+\(\delta_{\none}-\delta_{\lii}-\delta_{\rii}\),
+with norm \(3\) before collapsing the labels and \(1\) afterwards.
+All terms of total degree greater than three vanish.
+Thus \(H(l)\le\tau(l)^2\).
+For \(\sigma=1/b\) and sufficiently large \(x\),
+\begin{equation}\label{rank}
+ \sum_{l\ {\rm odd}}\frac{H(l) l^\sigma}{\varphi(l)}\ll L^{O(1)}.
+\end{equation}
+For \(r>z\) the linear terms of the scalar polynomial vanish,
+so that the local tail is \(O(r^{-2+2\sigma})\).
+For \(r\le z\) the local factor is \(1+O(1/r)\), since
+\(r^\sigma\le \exp(1)\).
+Mertens' theorem gives \eqref{rank}. In particular, cutting off
+\(l>R\) saves \(R^{-\sigma}=\exp(-\eta L/b)\) times a power of \(L\).
+
+Substitute \eqref{localmob} in \(\mathcal M\), writing \(q=dv\) and
+\(m=ew\). For each fixed \(d,e\) with \(l=de\le3x\),
+the number of positive pairs \(v,w\) with \(lvw\le3x\)
+is \(O(xL/l)\). Thus the terms with \(l>R\) have total norm
+\(\ll xL^2\sum_{l>R}H(l)/l\), which is admissible by
+\eqref{rank} since \(\varphi(l)\le l\).
+The same truncation in the proposed main term costs
+\(\ll x L^2\sum_{l>R} H(l)/\varphi(l)\), by
+\(\varphi(lv)\ge\varphi(l)\varphi(v)\) and the harmonic sum bound
+for \(1/\varphi(v)\).
+
+For \(l\le R\) and \(v\) odd, the condition on \(p\) is exactly
+\(p\equiv-2\pmod{lv}\). The quotient \((p+2)/(lv)\) is automatically
+odd. Replacing primes by the von Mangoldt weight introduces at most
+\(x^{1/2+o(1)}\) in total norm. Indeed, for a higher prime power \(n\)
+the sum of coefficient norms is bounded by
+\(\sum_{l\mid n+2,\ l\ {\rm odd}}H(l)\tau((n+2)/l)
+ \le\tau(n+2)^4\).
+For each \(d,e\) the same measure \(B(d,e)\) multiplies every term
+in the sum on \(v\le Y/d\). Grouping by \(l=de\) bounds the total
+norm of the progression error by
+\[
+ \sum_{\substack{l\le R\\l\ {\rm odd}}}H(l)
+ \sup_{Y/R\le U\le Y}
+    \left|\sum_{\substack{v\le U\\v\ {\rm odd}}} E(lv)\right|.
+\]
+Apply Lemma~\ref{cut} with \(k=2\). In particular there is no loss
+proportional to the number of possible label vectors.
+\end{proof}
+
+\section{Evaluation of the signed measure}
+
+Group the main term of Lemma~\ref{transfer} by \(q=dv\). Its coefficient
+at an odd \(q\) is
+\[
+ F(q)=\sum_{d\mid q}\ \sum_{e\ {\rm odd}}\frac{B(d,e)}{\varphi(qe)}.
+\]
+Set \(F(q)=0\) for even \(q\). At \(r>2\), with \(a=v_r(q)\), its local
+factor equals
+\[
+ \sum_{i=0}^{a}\sum_{j\ge0}
+ \frac{[u^iv^j]B_r(u,v)}{\varphi(r^{a+j})}
+ =
+ \begin{cases}
+ \displaystyle\frac{r-2}{r-1}\delta_{\none}+\frac1r\delta_{\rii},
+       &a=0,\\[4pt]
+ \displaystyle\frac1r\delta_{\lii},&a=1,\\
+ 0,&a\ge2.
+ \end{cases}
+ \tag{*}
+\]
+For \(a=1\), summing the \(u^0\) and \(u^1\) coefficients leaves
+\(\delta_{\lii}(1-v)\). The resulting scalar
+\(1/\varphi(r)-1/\varphi(r^2)=1/r\) accounts for the conditional
+square exclusion. The convention of collapsing point masses to
+scalars above \(z\) is still in force.
+
+Let \(U_r=(1-g_r)\delta_{\none}+g_r\delta_{\rii}\).
+Equivalently, for odd squarefree \(q\) the measure has the form
+\[
+ F(q)=A_2\left(\prod_{r\mid q}g_r\right)
+       \bigotimes_{\substack{r\in\mathcal R_z\\r\mid q}}\delta_{\lii}
+       \ \otimes\
+       \bigotimes_{\substack{r\in\mathcal R_z\\r\nmid q}}U_r .
+\]
+Thus each marked prime dividing \(q\) is forced to the left,
+and the other marked primes receive independent labels under
+the normalized measure at this \(q\).
+For \(\Re s>0\) write
+\begin{align}
+ \sum_{q\ge1} F(q)q^{-s}
+ &= A_2\zeta(1+s)\mathcal H(s),\label{ds}\\
+ \mathcal H(s)&=(1-2^{-1-s})
+ \bigotimes_{r>2}
+  \big[(1-r^{-1-s})(U_r+g_r r^{-s}\delta_{\lii})\big]
+ =\sum_{n\ge1} H_n n^{-s}.\nonumber
+\end{align}
+This follows directly from \((*)\).
+For the coefficients of \(\mathcal H\) we have
+\begin{equation}\label{signedharm}
+ \sum_n\Lone{H_n} n^{1/b}\ll L^{O(1)} .
+\end{equation}
+The three local coefficients at \(r>2\) are \(U_r\),
+\(g_r\delta_{\lii}-U_r/r\), and \(-g_r\delta_{\lii}/r\).
+For \(r\le z\) the sum of the weighted norms is \(1+O(1/r)\).
+For \(r>z\) use \(g_r-1/r=O(r^{-3})\) in the scalar factor.
+This proves \eqref{signedharm}, including absolute convergence
+of the derivative at zero.
+
+The harmonic sum formula gives
+\begin{align}
+ \sum_{q\le Y}F(q)
+ &=A_2\sum_{n\le Y}H_n\{\log(Y/n)+\gamma+O(n/Y)\}\nonumber\\
+ &=A_2\{(\log Y+\gamma)\mathcal H(0)+\mathcal H'(0)\}
+       +O_N(L^{-N}).\label{harm}
+\end{align}
+Here and below errors of measures are in the sum of absolute values.
+For \(n\le Y\), \(n/Y\le(n/Y)^{1/(2b)}\).
+For \(n>Y\), \(1+\log(n/Y)\ll b(n/Y)^{1/(2b)}\).
+Thus \eqref{signedharm} bounds the errors by
+\(L^{O(1)}\exp(-\theta L/(2b))\).
+At zero the scalar local mass satisfies
+\[
+ A_r(1-1/r)(1+g_r)=1-2/r^2,
+ \qquad A_2\mathcal H(0)=\frac{D_2}{2}\Pi.
+\]
+For a given state at a marked prime, the logarithmic derivative
+of the corresponding local coefficient at zero is
+\((1/(r-1)-I_r)\log r\). For an unmarked prime it is
+\((1/(r-1)-h_r)\log r\). The prime \(2\) contributes \(\log2\).
+Consequently
+\[
+ A_2\mathcal H'(0)=\tfrac12D_2(C_g-\gamma-S)\Pi.
+\]
+Combining \eqref{harm} with Lemma~\ref{transfer} gives \eqref{measure}.
+Since \(\E_\Pi S=0\), the measure
+\(P^*=(1-S/M)\Pi\) has mass one. Put \(T_0=xD_2 M/2\).
+The mass error is at most \(\Lone{\mathcal M-T_0P^*}\), and hence
+\[
+ \Lone{P-P^*}\le
+ \Lone{P-\mathcal M/T_0}+\Lone{\mathcal M/T_0-P^*}
+ \le \frac{2}{T_0}\Lone{\mathcal M-T_0P^*}.
+\]
+This proves Theorem~\ref{joint} even when \(P^*\) takes negative values.
+
+\section{The size of the dependence}\label{sec:distances}
+
+\subsection{Projection onto the left indicators}
+Write \(u_r=\log r/b\), \(X_r=u_r(I_r-h_r)\),
+\(Z=\sum_r X_r\), \(V_z=\sum_r X_r^2\) and \(\epsilon=b/M\).
+All sums of random coordinates in this section are over
+\(\mathcal R_z\). Then \(P^*=(1-\epsilon Z)\Pi\).
+
+Let \(\pi(s)=(I_r(s))_r\) and use a superscript \(I\) for the
+image under \(\pi\). Define a probability kernel \(\mathsf K\)
+from binary vectors to label vectors, independently over the coordinates.
+A one forces the label \(\lii\). Given a zero, the label is \(\rii\)
+with probability \(h_r/(1-h_r)=g_r\) and \(\none\) otherwise.
+This is the rule appearing in the formula for \(F(q)\) in Section~4.
+Since the density of \(P^*\) depends only on \(\pi(s)\),
+\[
+ \Pi=\Pi^I\mathsf K,\qquad P^*=(P^*)^I\mathsf K.
+\]
+The output determines the input. Thus for any signed measures
+\(\alpha,\beta\) on the binary space,
+\[
+ \Lone{\alpha\mathsf K-\beta\mathsf K}=\Lone{\alpha-\beta}.
+\]
+Indeed the rows of the kernel have disjoint supports and mass one.
+Projection contracts the norm, so for \(\Delta=P-P^*\),
+\begin{equation}\label{lift}
+ \Lone{P-P^I\mathsf K}\le 2\Lone{\Delta}\ll_N L^{-N}.
+\end{equation}
+
+The analogous estimate for products of the actual marginals
+requires a bound on the \emph{sum} of the marginal errors.
+The marginals \(P^*_r=(1-\epsilon X_r)\Pi_r\) are probabilities
+for large \(x\). Put \(K(s)=\#\{r:s_r\ne\none\}\).
+Since \(\Delta\) has mass zero, the error in each empty state is
+at most the sum of the two other absolute errors. Hence
+\begin{equation}\label{marg}
+ \sum_r\Lone{\Delta_r}
+ \le 2\sum_s K(s)|\Delta(s)|
+ \le 2\Lone{\Delta}^{1/2}
+   \left(\int K^2\,\dd P+\int K^2\,\dd|P^*|\right)^{1/2}.
+\end{equation}
+In the actual sample \(K\le\log(3x)/\log 3\).
+Under \(\Pi\), the \(j\)-th moment of \(K\) is
+\(O_j((1+\log L)^j)\) for each fixed positive integer \(j\),
+by independence and \(\sum_r h_r=O(\log L)\).
+Also \(|Z|\le K+\sum_r h_r\). Applying these estimates in
+\eqref{marg} and increasing the precision in Theorem~\ref{joint} gives
+\(\sum_r\Lone{\Delta_r}\ll_N L^{-N}\).
+Telescoping products of probabilities now gives
+\begin{equation}\label{margprod}
+ \Lone{\bigotimes_r P_r-\prod_r(1-\epsilon X_r)\Pi}
+ \le \sum_r\Lone{\Delta_r}\ll_N L^{-N}.
+\end{equation}
+
+Both projection and the independent kernel preserve product laws.
+In particular \(R=\bigotimes_r P_r\) satisfies
+\(\Lone{R-R^I\mathsf K}\le 2\sum_r\Lone{\Delta_r}\),
+by applying the argument of \eqref{lift} coordinate by coordinate.
+It follows that for \(Q=\Pi\) or \(Q=R\),
+\[
+ \TV(P,Q)=\TV(P^I,Q^I)+O_N(L^{-N}).
+\]
+The same reduction holds for the distance to the nearest product.
+If \(d_{\rm prod}\) denotes the infimum over product probabilities
+on the respective space, then
+\[
+ d_{\rm prod}(P^I)\le d_{\rm prod}(P)
+ \le d_{\rm prod}(P^I)+\tfrac12\Lone{P-P^I\mathsf K}.
+\]
+The first inequality follows by projection. For the second, lift
+a binary product by \(\mathsf K\) and use the isometry.
+These comparisons use total variation only for probabilities.
+
+\subsection{Two asymptotic constants}
+\begin{proof}[Proof of Theorem~\ref{tvth}]
+Under \(\Pi\), one has
+\begin{equation}\label{convprob}
+ (Z,V_z)\ \Longrightarrow\ (W-1,V).
+\end{equation}
+Indeed \(h_r=1/r+O(r^{-2})\) and
+\(\sum_{r\le z} h_ru_r=1+O(1/b)\) over odd primes.
+The log characteristic function of
+\((\sum u_r I_r,\sum u_r^2 I_r)\) at \((s,t)\) is
+\[
+ \sum_{r\in\mathcal R_z} h_r(\exp(i s u_r+i t u_r^2)-1)
+   +O_{s,t}\Big(\sum_r h_r^2 u_r^2\Big).
+\]
+The error is \(O_{s,t}(b^{-2})\). Partial summation using
+\(\sum_{r\le v}(\log r)/r=\log v+O(1)\)
+gives the limiting exponent
+\(\int_0^1(\exp(i s u+i t u^2)-1)\,\dd u/u\).
+Also \(\E_\Pi|V_z-\sum u_r^2 I_r|\le3\sum u_r^2 h_r^2=o(1)\).
+For every fixed \(t>0\) the exponential moments of \(\sum |X_r|\)
+are bounded uniformly for large \(x\). This follows from
+\(\sum |X_r|\le\sum u_r I_r+\sum u_r h_r\) and
+\(e^{tu}-1\le(e^t-1)u\) on \([0,1]\).
+This proves convergence of all the absolute moments used below.
+
+The first distance equals
+\(\epsilon\E_\Pi|Z|/2+O_N(L^{-N})\) by Theorem~\ref{joint}.
+For completeness, the Laplace transform
+\(f(s)=\exp(\int_0^1(e^{-su}-1)\,\dd u/u)\) of \(W\)
+satisfies \(-f'(s)=f(s)\int_0^1e^{-su}\dd u\).
+Uniqueness of Laplace transforms gives
+\[
+ w\,\PP(W\in\dd w)=\mathcal L(W)*\big(\ind_{[0,1]}(w)\,\dd w\big),
+\]
+where the right side is convolution with uniform measure.
+Moreover \(sf(s)\to e^{-\gamma}\) by the integral formula for Euler's
+constant. Indeed, integration by parts gives
+\(\log(sf(s))=e^{-s}\log s+\int_0^s e^{-v}\log v\,\dd v\).
+There is no atom at zero. On \((0,1)\) the distribution function
+\(F_W\) is absolutely continuous locally and \(wF_W'=F_W\) almost
+everywhere. Hence \(F_W(w)=Cw\) there and the Laplace limit gives
+\(C=e^{-\gamma}\). As \(\E W=1\), we have
+\(\E|W-1|=2\int_0^1 F_W(w)\,\dd w=e^{-\gamma}\).
+This yields \eqref{first}.
+
+For the second distance use \eqref{margprod} together with
+\(\Lone{P-P^*}\ll_N L^{-N}\).
+The factorization of the product of the approximate marginals gives
+\[
+ \prod_r(1-\epsilon X_r)
+ =1-\epsilon Z+\tfrac12\epsilon^2(Z^2-V_z)+O_{L^1(\Pi)}(\epsilon^3).
+\]
+The omitted terms are bounded absolutely by
+\(\epsilon^3(\sum |X_r|)^3\exp(\epsilon\sum |X_r|)\).
+In particular,
+\[
+ \TV\left(P,\bigotimes_r P_r\right)
+ =\frac{\epsilon^2}{4}\E_\Pi|Z^2-V_z|+O(\epsilon^3)+O_N(L^{-N}).
+\]
+The terms \(X_r^2\) are absent from the quadratic part of the
+product expansion, which accounts for the subtraction of \(V_z\).
+Now \eqref{convprob} and uniform integrability give the asymptotic
+in \eqref{second}.
+To check the bounds, put \(B_*=(W-1)^2-V\).
+It has mean zero since \(\operatorname{Var}W=\E V=1/2\).
+As \(V\le W^2\), \(B_*\ge1-2W\).
+Integration over \(0<W<1/2\) gives
+\(\kappa=\E(B_*)_+/2\ge e^{-\gamma}/8\).
+Finally, independence gives
+\[
+ \E_\Pi (Z^2-V_z)^2
+ =4\sum_{r<s}\E_\Pi X_r^2\,\E_\Pi X_s^2\longrightarrow\frac12 ,
+\]
+since \(\sum_r \E_\Pi X_r^2\to1/2\) by partial summation and
+\(\max_r\E_\Pi X_r^2=o(1)\). Cauchy--Schwarz gives the upper bound.
+\end{proof}
+
+\subsection{The best order among product laws}
+\begin{corollary}\label{best}
+For the infimum over all product probabilities on \(\Omega_z\),
+\[
+ \frac1{16}
+ \le \liminf_{x\to\infty}\frac{d_{\rm prod}(P)}{\epsilon^2}
+ \le \limsup_{x\to\infty}\frac{d_{\rm prod}(P)}{\epsilon^2}
+ \le \kappa .
+\]
+\end{corollary}
+\begin{proof}
+The upper bound follows from \eqref{second}. For each \(x\), choose
+a minimizing product law \(Q_x\), which exists by compactness
+of the finite product of probability simplices.
+Then \(\TV(P,Q_x)=O(\epsilon^2)\).
+Let \(E_1,E_2\) be the events of no left label in
+\((z^{1/4},z^{1/2}]\) and \((z^{1/2},z]\), respectively.
+Their independent model probabilities \(p_i=\Pi(E_i)\) both tend
+to \(1/2\) by Mertens' formula. Put \(a_i=\sum_{r\ {\rm in\ band}\ i}
+h_r\log r/M\). Then \(a_1\sim\epsilon/4\) and \(a_2\sim\epsilon/2\).
+Under \(P^*\) the individual masses are \(p_i(1+a_i)\) and the joint
+mass is \(p_1p_2(1+a_1+a_2)\). Hence the covariance under \(P\)
+is asymptotic to \(-\epsilon^2/32\), since
+\(\Lone{P-P^*}=o(\epsilon^2)\).
+
+Consider
+\[
+ f=(\ind_{E_1}-P(E_1))(\ind_{E_2}-Q_x(E_2)).
+\]
+Its expectation under \(P\) is the covariance and its expectation
+under \(Q_x\) vanishes by independence on disjoint bands.
+Both centering constants tend to \(1/2\), so
+\(\sup f-\inf f=1/2+o(1)\). Consequently
+\[
+ (1/32+o(1))\epsilon^2
+  =\left|\int f\,\dd(P-Q_x)\right|
+  \le (1/2+o(1))\TV(P,Q_x).
+\]
+This proves the lower bound.
+\end{proof}
+
+\paragraph{Open problem (optimal product constant).}
+With the infimum taken over all product probabilities on the growing
+label space \(\Omega_z\), does the limit
+\[
+ \kappa_{\rm opt}=\lim_{x\to\infty}
+       \frac{d_{\rm prod}(P)}{\epsilon^2}
+\]
+exist, and, if so, is it equal to \(\kappa\) in
+Theorem~\ref{tvth}? Corollary~\ref{best} bounds any limit between
+\(1/16\) and \(\kappa\), but does not establish existence or identify
+an optimal second-order perturbation of the marginal product.
+The reduction to the left indicators remains valid for this
+minimization problem. No optimal-constant assertion is used below.
+
+\section{Divisor intervals and a band of forbidden primes}\label{sec:application}
+
+\begin{corollary}\label{interval}
+Retain the marking up to \(z\). Fix \(0<\theta_0<\theta_1<1\)
+and \(B>0\). In place of \(q\le Y\) take \(Y_0<q\le Y_1\),
+where \(x^{\theta_0}\le Y_0<Y_1\le x^{\theta_1}\) and
+\(\log(Y_1/Y_0)\ge L^{-B}\).
+The mass is \((xD_2/2)\log(Y_1/Y_0)+O_N(xL^{-N})\).
+The normalized law has total variation distance \(O_N(L^{-N})\)
+from \(\Pi\).
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{joint} is uniform on this compact range
+of exponents. Choose \(\eta\) using \(\theta_0\) and \(1-\theta_1\).
+Subtract the two measures in \eqref{measure}. The two terms
+involving \(C_g-S\) cancel. Increase the input precision by \(B+1\)
+before normalizing.
+\end{proof}
+
+Fix \(0<\alpha<\beta\), put \(a=L^\alpha\), \(U=b/a\) and let
+\(\mathcal B=\{r:e^a<r\le e^b\}\). For a fixed nonzero even
+integer \(\nu\), let \(\mathcal H_\nu\) consist of the primes
+\(x<p\le2x\) for which \(p+\nu\) is squarefree and has no
+prime factor in \(\mathcal B\). Write
+\(A_\nu=\prod_{r\nmid\nu}(1-1/(r(r-1)))\) and
+\(H_\nu=\sum_{p\in\mathcal H_\nu}\log p\).
+For the shift \(2\), set
+\[
+ H(q)=\sum_{\substack{p\in\mathcal H_2\\q\mid p+2}}\log p,
+ \qquad k_q(p)=\ind_{q\mid p+2}-\frac{\ind_{(p,q)=1}}{\varphi(q)}.
+\]
+A prime on \(\sum'\) restricts \(q\) to odd squarefree integers,
+including \(1\) unless otherwise specified. Define
+\[
+ \mathcal C=\sum_{3\le q\le Y}'\ \sum_{p\in\mathcal H_2}
+                  (\log p)|k_q(p)|,\qquad
+ C_0=\gamma+\log 2+\sum_{r>2}\frac{\log r}{r(r-1)} .
+\]
+
+\begin{theorem}\label{cost}
+For every \(N>0\) one has
+\begin{align}
+ H_\nu&=\frac{xA_\nu}{U}+O_N(xL^{-N}),\label{hole}\\
+ \frac{\mathcal C}{x}
+ &= \frac{A_2}{2U}(\log Y+C_0)
+ +\frac{D_2}{2U^2}(\log Y+C_g+b-a)-\frac2U+O_N(L^{-N}).
+ \label{costfull}
+\end{align}
+For \(\alpha=1/10,\ \beta=1/5,\ c=2\), this gives
+\begin{align*}
+ \frac{\mathcal C}{x}
+ &=\frac{\theta A_2}{4} L^{9/10}
+   +\frac{\theta D_2}{8}L^{4/5}+\frac{D_2}{4}\\
+ &\quad +\left(\frac{A_2 C_0}{4}-\frac{D_2}{8}-1\right)L^{-1/10}
+       +\frac{D_2 C_g}{8}L^{-1/5}+O_N(L^{-N}).
+\end{align*}
+\end{theorem}
+
+The scalar avoidance formula \eqref{hole} also follows from the model
+in \cite[Theorem 1]{ford}, with the level \(1/2\) input supplied
+by Bombieri--Vinogradov. One keeps \(z\) fixed for the two endpoints
+of the prime interval and during partial summation, tests the
+valuations up to \(z\), and bounds larger squares by counting
+integer multiples. The unbanded squarefree density is also recorded
+in \cite[Proposition 6.1]{lww}. We give a common proof of both
+scalar estimates needed here.
+
+\begin{lemma}\label{smallq}
+With \(P_{\mathcal B}=\prod_{r\in\mathcal B}(1-1/(r-1))\), one has
+\[
+ H_\nu=xA_\nu P_{\mathcal B}+O_N(xL^{-N}),\qquad
+ \sum_{q\le Y}'\frac{H(q)}{\varphi(q)}=xP_{\mathcal B}+O_N(xL^{-N}).
+\]
+\end{lemma}
+\begin{proof}
+For large \(x\) the shifts under consideration are positive and odd.
+All divisors \(d\) in the following proof are odd.
+For odd squarefree \(n\) we have
+\[
+ \sum_{q\mid n}\frac1{\varphi(q)}
+   =\prod_{r\mid n}\left(1+\frac1{r-1}\right)=\frac{n}{\varphi(n)}.
+\]
+Completing the divisor sum in the second assertion to all \(q\mid p+2\)
+costs at most \(O(\tau(p+2)L/Y)\) per prime before weighting,
+since \(q\le3x\) and \(q/\varphi(q)\ll L\).
+The total cost \(x^{1-\theta+o(1)}\) is admissible.
+
+For \(j=0,1\) and odd \(n\), define
+\[
+ f_j(n)=\mu^2(n)\ind_{\{r\nmid n\ \text{for all }r\in\mathcal B\}}
+           \left(\frac{n}{\varphi(n)}\right)^j
+       =\sum_{d\mid n}w_j(d).
+\]
+The multiplicative coefficients \(w_j\) have local generating polynomials
+at odd primes \(r\) given by
+\[
+ \sum_{k\ge0}w_j(r^k)t^k=
+ \begin{cases}
+  1-t,&r\in\mathcal B,\\
+  1-t^2,&r\notin\mathcal B,\ j=0,\\
+  1+\dfrac{t}{r-1}-\dfrac{rt^2}{r-1},&r\notin\mathcal B,\ j=1 .
+ \end{cases}
+\]
+Indeed the polynomial is \(1-t\) times the local series of \(f_j\).
+We have \(|w_j(d)|\le\tau(d)\). Outside the band the absolute local
+factor in the next estimate is \(1+O(r^{-2+2/b})\), and inside
+it is \(1+O(1/r)\). Thus
+\begin{equation}\label{scalartail}
+ \sum_{d\ {\rm odd}}\frac{|w_j(d)|d^{1/b}}{\varphi(d)}
+     \ll L^{O(1)}.
+\end{equation}
+
+Use \((j,\xi)=(0,\nu)\) for the first assertion and \((1,2)\)
+for the second. As \(p>|\xi|\), only \(d\) coprime to \(\xi\)
+can divide \(p+\xi\). For fixed \(0<\lambda<1/6\), let \(R_j\)
+denote the contribution from \(d>x^\lambda\) to the weighted
+sum of \(f_j(p+\xi)\). Then
+\[
+ |R_j|\ll xL\sum_{\substack{d>x^\lambda\\ d\ {\rm odd}}}
+                  \frac{|w_j(d)|}{d}
+ \ll xL^{O(1)}\exp(-\lambda L/b)
+\]
+by counting multiples up to \(3x\) and using \eqref{scalartail}.
+The model tail satisfies the same bound.
+For \(d\le x^\lambda\) with \((d,\xi)=1\), let \(E_\xi(d)\) denote the error in the
+\(\log p\)-weighted prime count in the reduced class \(-\xi\bmod d\)
+after subtracting \(x/\varphi(d)\). On this range the prime version of
+Bombieri--Vinogradov gives \(\sum_d|E_\xi(d)|\ll_B xL^{-B}\)
+for arbitrary \(B>0\). Removing prime powers costs at most
+\(O(x^{1/2+\lambda}L^2)\) before weighting by \(w_j\).
+By Cauchy--Schwarz and \(|E_\xi(d)|\ll xL/d\),
+\[
+ \left(\sum_d|w_j(d)E_\xi(d)|\right)^2
+ \le \sum_d |E_\xi(d)|\sum_d\tau(d)^2 |E_\xi(d)|
+ \ll_B x^2L^{5-B}.
+\]
+It follows that
+\[
+ \sum_{x<p\le 2x}(\log p) f_j(p+\xi)
+ =x\sum_{(d,\xi)=1}\frac{w_j(d)}{\varphi(d)}
+       +O_N(xL^{-N}).
+\]
+All primes in the band are eventually coprime to \(\xi\) and
+contribute the product \(P_{\mathcal B}\). For \(j=0\) the remaining
+factors give \(A_\nu\) up to a relative \(O(e^{-a})\) error.
+For \(j=1\) every odd prime outside the band has local factor
+\[
+  1+\frac{1}{(r-1)^2}-\frac{r}{(r-1)\varphi(r^2)}=1.
+\]
+This proves both estimates.
+\end{proof}
+
+\paragraph{The local square condition.}
+Fix an odd squarefree divisor \(q\) having no prime factor in the band.
+Before imposing the squarefree and band restrictions,
+the local model conditional on \(q\mid p+2\) assigns to \(r^2\mid p+2\)
+the probability
+\[
+ \frac{\varphi(q)}{\varphi(\operatorname{lcm}(q,r^2))}
+ =\begin{cases}
+   1/r,&r\mid q,\\
+   1/(r(r-1)),&r\nmid q
+  \end{cases}
+ \qquad(r\ \text{an odd prime}).
+\]
+At \(r=2\) the probability is zero, since \(p+2\) is odd.
+In particular a prime already present in \(q\) has a different
+square exclusion factor. This is the local distinction used in \((*)\).
+
+\begin{proof}[Proof of Theorem~\ref{cost}]
+Classical prime number estimates with the prime number theorem
+remainder, followed by partial summation, give
+\begin{align*}
+ \sum_{r\in\mathcal B}1/r&=\log U+O_N(L^{-N}),\\
+ \sum_{r\in\mathcal B}(\log r)/r&=b-a+O_N(L^{-N}).
+\end{align*}
+Here \(a=L^\alpha\) with fixed \(\alpha>0\), so a remainder of
+arbitrary inverse power of \(\log(e^a)\) suffices.
+Also \(\sum_{r>e^a}(\log r)/r^2\ll(1+a)e^{-a}\).
+In particular \(P_{\mathcal B}=1/U+O_N(L^{-N})\).
+This proves \eqref{hole} by Lemma~\ref{smallq}.
+
+The event of no label on either side in \(\mathcal B\) has probability
+\(\prod_{r\in\mathcal B}(1-2h_r)=U^{-2}+O_N(L^{-N})\)
+under \(\Pi\). On conditioning on this event, the mean of \(S\)
+becomes \(-\sum_{r\in\mathcal B} h_r\log r=a-b+O_N(L^{-N})\).
+All divisors of the observed shifts are odd and squarefree.
+Hence Theorem~\ref{joint} gives
+\begin{equation}\label{divsum}
+ \sum_{q\le Y}' H(q)
+ =\frac{xD_2}{2U^2}(\log Y+C_g+b-a)+O_N(xL^{-N}).
+\end{equation}
+The baseline harmonic sum satisfies
+\[
+ \sum_{q\le Y}'\frac1{\varphi(q)}
+   =\tfrac12(\log Y+C_0)+O_N(L^{-N}).
+\]
+Indeed, repeat \eqref{ds}--\eqref{harm} without marking,
+with \(g_r\) replaced by \(1/(r-1)\) and without \(A_2\).
+The odd local masses are \(1\) and their logarithmic derivatives at
+zero are \((1/(r-1)-1/r)\log r\). The absolute coefficient sum
+with weight \(n^{1/4}\) converges.
+
+Since \(p>Y\), the identity
+\[
+ |k_q(p)|=\frac1{\varphi(q)}
+   +\left(1-\frac2{\varphi(q)}\right)\ind_{q\mid p+2}
+\]
+holds also for \(q=1\), where both sides are zero.
+Consequently
+\[
+ \mathcal C=H_2\sum_{q\le Y}'\frac1{\varphi(q)}
+    +\sum_{q\le Y}'H(q)-2\sum_{q\le Y}'\frac{H(q)}{\varphi(q)}.
+\]
+Substituting \eqref{divsum}, the baseline sum and Lemma~\ref{smallq}
+gives \eqref{costfull}. We increase the input precision before
+multiplying the errors by any powers of \(L\).
+\end{proof}
+
+\paragraph{Consequence for termwise majorization.}
+Suppose that \(G_q(p+2)=0\) whenever \(p\in\mathcal H_2\),
+with arbitrary values elsewhere. For any fixed \(j>0\) we obtain
+\[
+ \sum_{3\le q\le Y}'\ \sum_{x<p\le2x}
+  (\log p)\mu^2(p+2)|k_q(p)|\,|1-G_q(p+2)|^j
+ \ \ge\ \mathcal C .
+\]
+Here \(p\) runs over primes. Equality is possible for the unrestricted
+class of functions with this vanishing property, by taking them equal
+to one off the prescribed set. At \(q=3\) alone the lower bound is
+\(H_2/2\), since \(|k_3(p)|=1/2\) on both unit classes.
+\paragraph{Signed sums restricted to the avoidance set.}
+The placement of the absolute value and the support of the prime
+sum must be distinguished. Define
+\begin{align*}
+ \mathcal C_{\rm sgn}&=\sum_{3\le q\le Y}'\sum_{p\in\mathcal H_2}
+             (\log p)k_q(p),\\
+ \mathcal C_{\rm out}&=\sum_{3\le q\le Y}'
+        \left|\sum_{p\in\mathcal H_2}(\log p)k_q(p)\right|.
+\end{align*}
+
+\begin{corollary}\label{signedcost}
+For every \(N>0\),
+\begin{equation}\label{signedcostfull}
+ \frac{\mathcal C_{\rm sgn}}{x}
+ =-\frac{A_2}{2U}(\log Y+C_0)
+   +\frac{D_2}{2U^2}(\log Y+C_g+b-a)+O_N(L^{-N}).
+\end{equation}
+Moreover,
+\begin{equation}\label{outcost}
+ \mathcal C_{\rm out}
+ =\frac{xA_2}{2U}(\log Y+C_0)+O(xL/U^2)
+ \sim\frac{xA_2}{2U}\log Y .
+\end{equation}
+In particular \(\mathcal C_{\rm sgn}\sim-xA_2\log Y/(2U)\).
+\end{corollary}
+\begin{proof}
+Since \(q\le Y<x<p\), the inner signed sum is
+\(H(q)-H_2/\varphi(q)\). At \(q=1\) it is zero, so we can
+include that term when evaluating \(\mathcal C_{\rm sgn}\).
+Equation~\eqref{divsum}, the baseline harmonic sum in the proof of
+Theorem~\ref{cost}, and \eqref{hole} give \eqref{signedcostfull},
+with input precision increased before multiplying logarithmic factors.
+For nonnegative \(A,B\), the reverse triangle inequality yields
+\(\big||A-B|-B\big|\le A\). Hence
+\[
+ \left|\mathcal C_{\rm out}-H_2\sum_{3\le q\le Y}'
+                          \frac1{\varphi(q)}\right|
+ \le \sum_{3\le q\le Y}' H(q)\ll xL/U^2.
+\]
+The excluded term in the baseline sum is \(H_2=O(x/U)\).
+Since \(U=cL^{\beta-\alpha}\to\infty\), \(U=o(L)\) and
+\(b=o(L)\), this term is absorbed into \(O(xL/U^2)\),
+and \eqref{outcost} follows. The error in \eqref{outcost} is
+larger than the displayed constant-term contribution; that formula
+does not separately resolve the constant term of \(\mathcal C_{\rm out}\).
+The signed asymptotic follows from \eqref{signedcostfull} by the
+same estimates.
+\end{proof}
+
+Corollary~\ref{signedcost} concerns a sum restricted to
+\(\mathcal H_2\); it is not a lower bound for an unrestricted prime
+sum with a weight that is specified only on \(\mathcal H_2\).
+For example, if \(G_q\) vanishes on the prescribed set, then the
+full signed sum with weight \(1-G_q\) has the additional term
+\[
+ \sum_{\substack{x<p\le2x\\p\notin\mathcal H_2}}
+  (\log p)\mu^2(p+2)k_q(p)(1-G_q(p+2)),
+\]
+where \(p\) runs over primes. This term is not controlled by the
+vanishing condition. In fact the proof of Lemma~\ref{smallq} with an empty band
+gives the unbanded squarefree density
+\(xA_2+o(x)\), whereas \(H_2=o(x)\). Thus for large \(x\) there
+is a squarefree shifted prime outside the avoidance set. Its
+coefficient \((\log p)k_q(p)\) is nonzero for every odd squarefree
+\(3\le q\le Y\). With unrestricted real values of \(G_q\) one
+can choose its value at that prime separately for each \(q\) to
+cancel the restricted contribution, and set \(G_q=1\) at other
+primes outside the set. Hence no positive uniform lower bound for
+these full signed sums follows from this vanishing condition alone.
+Additional restrictions on the exterior weights would require a
+separate analysis. The termwise majorization above is unaffected.
+
+\section{Why the upper endpoint is excluded}\label{sec:end}
+
+The constants in Theorem~\ref{joint} are uniform for \(\theta\)
+in a fixed compact subinterval of \((0,1)\).
+Two tests show why allowing the upper exponent to approach one
+without a restriction would change the result.
+
+\paragraph{A test of the signed correction at \(Y=x\).}
+Let \(f_3(s)=\ind_{\{s_3=\lii\}}-\ind_{\{s_3=\rii\}}\).
+For \(n=p+2\) odd and squarefree, the sum of \(f_3\) over all
+ordered factorizations of \(n\) is zero by exchange of the factors.
+Every proper divisor is at most \(n/3\le(2x+2)/3<x\).
+Thus at \(Y=x\) exactly the factorization \((n,1)\) is removed and
+\[
+ \int f_3\,\dd\mathcal M
+ =-\sum_{\substack{x<p\le2x\\3\mid p+2}}(\log p)\mu^2(p+2)
+ =-xA_2g_3+o(x).
+\]
+To verify the last equality, for odd \(n\) use
+\[
+ \mu^2(n)\ind_{3\mid n}
+ =(\ind_{3\mid n}-\ind_{9\mid n})
+     \sum_{\substack{d^2\mid n\\(d,6)=1}}\mu(d).
+\]
+For example, truncate at \(d\le x^{1/10}\), with tail
+\(O(xL\sum_{d>x^{1/10}}d^{-2})\) by counting integer multiples.
+The moduli \(3d^2\) and \(9d^2\) admit the reduced class \(-2\),
+so Bombieri--Vinogradov gives the factor
+\((1/\varphi(3)-1/\varphi(9))\prod_{r>3}A_r=A_2g_3\).
+An extension of \eqref{measure} to \(Y=x\) would yield
+\(-xD_2 h_3\log 3/2+o(x)\), since
+\(\E_\Pi f_3=0\) and \(\E_\Pi(f_3 S)=h_3\log3\).
+The constants differ as \(g_3=2/5,\ h_3=2/7\) and \(A_2>D_2\).
+
+\paragraph{An empty interval near the endpoint.}
+The interval \(3x/4<q\le4x/5\) contains no divisor of any such
+\(n\) for sufficiently large \(x\). Each proper divisor is below
+its lower endpoint, while \(n>x\). Its logarithmic width is the
+positive constant \(\log(16/15)\). Extending Corollary~\ref{interval}
+to this interval would predict mass
+\((xD_2/2)\log(16/15)+o(x)\). Thus a fixed positive logarithmic width alone cannot ensure the
+uniformity in that corollary.
+
+\paragraph{Preparation.}
+This draft develops a support obstruction from the author's research
+materials. OpenAI Codex assisted with the mathematical derivations,
+literature searches, finite checks, drafting and revision.
+OpenAI ChatGPT assisted with adversarial review and the F4-D revision.
+Author approval and independent verification are pending.
+
+\begin{thebibliography}{99}
+\bibitem{at} R. Arratia and S. Tavar\'e,
+Independent process approximations for random combinatorial structures,
+\emph{Adv. Math.} 104 (1994), 90--154.
+\href{https://arxiv.org/abs/1308.3279}{arXiv:1308.3279}.
+\bibitem{barbour} A. D. Barbour, Refined approximations for the Ewens sampling formula,
+\href{https://doi.org/10.1002/rsa.3240030306}{Random Structures \& Algorithms 3 (1992), 267--276}.
+\bibitem{harm} V. Bernal Ramirez, D. Torres-Flores and A. Jaramillo,
+Attenuated Poisson Dirichlet approximations for divisibility configurations,
+Preprint, \href{https://arxiv.org/abs/2606.30349}{arXiv:2606.30349}.
+\bibitem{bfi} E. Bombieri, J. B. Friedlander and H. Iwaniec,
+Primes in arithmetic progressions to large moduli,
+\emph{Acta Math.} 156 (1986), 203--251, Theorem 9.
+\bibitem{bfic} E. Bombieri, J. B. Friedlander and H. Iwaniec,
+Some corrections to an old paper,
+\href{https://arxiv.org/abs/1903.01371}{arXiv:1903.01371}.
+\bibitem{fior} D. Fiorilli, On a theorem of Bombieri, Friedlander, and Iwaniec,
+\emph{Canad. J. Math.} 64 (2012), 1019--1035.
+\href{https://doi.org/10.4153/CJM-2012-005-4}{doi:10.4153/CJM-2012-005-4}.
+\bibitem{ford} K. Ford, Poisson approximation of prime divisors of shifted primes,
+\emph{Int. Math. Res. Not. IMRN} 2025, no. 7, rnaf079.
+\href{https://doi.org/10.1093/imrn/rnaf079}{doi:10.1093/imrn/rnaf079};
+corrected preprint \href{https://arxiv.org/abs/2408.03803v4}{arXiv:2408.03803v4}.
+\bibitem{goro} O. Gorodetsky, A Kubilius model for sieve-theoretic sequences,
+\href{https://doi.org/10.1007/s10476-026-00178-w}{Anal. Math. 52 (2026), 999--1022}.
+\bibitem{hughes} S. D. Hughes, Two-point Chowla and multiplicative functions at shifted primes,
+Preprint, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}.
+\bibitem{kouk} D. Koukoulopoulos, Divisors of shifted primes,
+\emph{Int. Math. Res. Not. IMRN} 2010, no. 24, 4585--4627.
+\href{https://doi.org/10.1093/imrn/rnq045}{doi:10.1093/imrn/rnq045}.
+\bibitem{lww} G. L\"u, Z. Wang and J. Wu, On the Hardy--Littlewood--Chowla conjecture,
+Preprint, \href{https://arxiv.org/abs/2610.20242v2}{arXiv:2610.20242v2}.
+\bibitem{poulyh} B. Pouly, Reconstruction and sign prediction from sampled prime factors,
+Preprint, \href{https://hexagonmath.org/2611.00894v1}{Hexagon 2611.00894v1}, Lemma 23.2.
+\bibitem{pouly} B. Pouly, Visible prime factors under neighbouring critical divisor weights,
+Preprint, \href{https://hexagonmath.org/2611.01207v1}{Hexagon 2611.01207v1}.
+\bibitem{stark} D. Stark, Total variation asymptotics for refined Poisson process
+approximations of random logarithmic assemblies,
+\href{https://doi.org/10.1017/S0963548399004009}{Combin. Probab. Comput. 8 (1999), 567--598}.
+\bibitem{vw} A. Vatwani and P.-J. Wong,
+On generalizations of the Titchmarsh divisor problem,
+\href{https://doi.org/10.4064/aa180324-23-7}{Acta Arith. 193 (2020), 321--337}.
+\bibitem{bv} R. C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{The Bombieri--Vinogradov theorem},
+lecture notes, p.~3.
+\end{thebibliography}
+\end{document}
